@@ -1,0 +1,103 @@
+============================================================
+  SMART BLOOD DONOR & EMERGENCY MANAGEMENT SYSTEM
+  How to run (সহজ ৩ ধাপ)
+============================================================
+
+1) এই ফোল্ডারের ভিতরে "start.bat" ফাইলে ডাবল ক্লিক করুন।
+2) একটি কালো উইন্ডো খুলবে, আর ব্রাউজার নিজে নিজেই খুলে যাবে:
+   http://127.0.0.1:8000
+3) প্রজেক্ট দেখা শেষ হলে কালো উইন্ডোটি বন্ধ করলেই সার্ভার বন্ধ হবে।
+
+কোনো ইনস্টল, XAMPP, Composer বা ইন্টারনেট লাগবে না।
+PHP 8.3 এবং সব লাইব্রেরি (_runtime ও vendor ফোল্ডারে) ভিতরেই আছে।
+
+------------------------------------------------------------
+  ডেমো লগইন (সব অ্যাকাউন্টের পাসওয়ার্ড: password123)
+------------------------------------------------------------
+  Admin      : admin@blood.test
+  Donor      : donor@blood.test
+  Donor      : rahim@blood.test   (O-)
+  Recipient  : recipient@blood.test
+  Hospital   : hospital@blood.test  (Dhaka Medical College)
+  Hospital   : cmch@blood.test      (Chattogram Medical College)
+
+লগইন পেজে প্রতিটি অ্যাকাউন্টের পাশে "Use" বাটন আছে —
+সেটাতে ক্লিক করলেই ইমেইল/পাসওয়ার্ড নিজে বসে যাবে।
+
+------------------------------------------------------------
+  ডাটাবেস রিসেট (আবার নতুন ডেমো ডাটা চাইলে)
+------------------------------------------------------------
+1) start.bat বন্ধ করুন।
+2) "reset-database.bat" ফাইলে ডাবল ক্লিক করুন।
+3) আবার start.bat চালান।
+
+------------------------------------------------------------
+  প্রথমে কোথায় কী দেখবেন
+------------------------------------------------------------
+  /                 -> পাবলিক হোম পেজ
+  /hospitals        -> ৩০টি হাসপাতালের ডিরেক্টরি
+  /how-it-works     -> পুরো প্রসেস ছবি সহ
+  /verify           -> সার্টিফিকেট যাচাই
+  /admin            -> অ্যাডমিন ড্যাশবোর্ড (admin লগইন)
+  /hospital         -> হাসপাতাল পোর্টাল (hospital লগইন)
+  /requests/opportunities -> ডোনার বোর্ড (donor লগইন)
+
+============================================================
+
+------------------------------------------------------------
+  ৪টা রোল একসাথে LIVE (donor + admin + recipient + hospital)
+------------------------------------------------------------
+"start-four-ports.bat" ডাবল ক্লিক করুন। চারটা সার্ভার খুলবে।
+পোর্ট 8000-8003 ব্যস্ত থাকলে স্ক্রিপ্ট নিজেই পরের
+ফাঁকা পোর্টগুলো (যেমন 8004-8007) নিয়ে নেবে এবং
+সেই ঠিকানাগুলোই স্ক্রিনে দেখাবে:
+
+  Donor     : http://127.0.0.1:8000   donor@blood.test
+  Admin     : http://127.0.0.1:8001   admin@blood.test
+  Recipient : http://127.0.0.1:8002   recipient@blood.test
+  Hospital  : http://127.0.0.1:8003   hospital@blood.test
+
+সবগুলোর পাসওয়ার্ড: password123
+
+প্রতিটা পোর্টের session cookie আলাদা (smd_session_8000,
+smd_session_8001 ...), তাই একই ব্রাউজারে চারটাতেই
+একসাথে লগইন করা থাকবে।
+
+------------------------------------------------------------
+  start.bat kokhono na chalile (troubleshooting)
+------------------------------------------------------------
+start.bat ekhon nije nije check kore:
+
+  1. php.exe ache kina
+  2. Windows file block koreche kina (nije unblock kore ney)
+  3. bundled PHP ei PC-te chole kina
+     - na chalile: "Microsoft Visual C++ 2015-2022
+       Redistributable x64" install korte bole
+       https://aka.ms/vs/17/release/vc_redist.x64.exe
+  4. port 8000 busy thakle 8000-8060 er moddhe
+     asole bind kore dekhe free port khuje ney
+     (Hyper-V / WSL / antivirus ja atkay, taw dhora pore)
+  5. server uthe answer dile tarpor browser khole
+     (age browser khule "site cant be reached" dekhato na)
+
+Tai: zip ta age EXTRACT koro, tarpor SMD folder er
+vitore start.bat e double click koro.
+Zip er bhitore theke soja chalale hobe na.
+
+"Failed to listen on 127.0.0.1:8000" lekha ashle:
+  - start.bat abar chalao, nijei 8004 / 8005 ... niye nibe
+  - na hole diagnose.bat e double click koro, oi window er
+    lekha gulo amake dao (port, PHP version, firewall sob dekhabe)
+  - Windows Firewall / antivirus php.exe ke block korle
+oi lekha ashe, oi khetre php.exe ke allow koro.
+
+------------------------------------------------------------
+  রিপোর্ট (PDF + Word)
+------------------------------------------------------------
+একই ফোল্ডারে আছে:
+
+  SMD_Project_Report.pdf    -> প্রিন্ট/জমা দেওয়ার জন্য
+  SMD_Project_Report.docx   -> নাম, ID, ইউনিভার্সিটির নাম এডিট করার জন্য
+
+Word ফাইলে [Your University Name], [Your ID], [Supervisor Name]
+লেখাগুলো নিজের তথ্য দিয়ে বদলে নিন।
